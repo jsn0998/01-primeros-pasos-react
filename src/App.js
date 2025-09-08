@@ -1,22 +1,45 @@
 import logo from './logo.svg';
 import './App.css';
+import MiComponente from './MiComponente';
+import { SegundoComponente } from './SegundoComponente';
+import { TercerComponente } from './TercerComponente';
+import { EventosComponente } from './EventosComponente';
 
 function App() {
+
+  const ficha_medica = {
+    altura: "187cm",
+    grupo: "H+",
+    estado: "Bueno",
+    alergias: "Ninguna",
+  }
+  const numero = 123456;
   return (
     <div className="App">
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
-          Edit <code>src/App.js</code> and save to reload.
+          Bienvenido al master en React
         </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <p>{JSON.stringify(ficha_medica)}</p>
+        
+        {/* Comentario */}
+        <div>
+          <hr/>
+          <EventosComponente/>
+          <hr/>
+          <TercerComponente 
+            nombre={"1"}
+            apellidos="Robles"
+            ficha= {ficha_medica}
+          />
+
+          <hr/>
+          <MiComponente />
+          <hr/>
+          <SegundoComponente />
+          
+        </div>
       </header>
     </div>
   );
